@@ -3,8 +3,8 @@
 const BOARD_SIZE = 8;
 const RED = 'red';
 const BLACK = 'black';
-// Display color per player. The 'red' player id stays for compatibility; it now renders green.
-const PLAYER_COLORS = Object.freeze({ [RED]: 'green', [BLACK]: 'black' });
+// Display colors are independent of the stable player ids used by the game rules.
+const PLAYER_COLORS = Object.freeze({ [RED]: 'green', [BLACK]: 'yellow' });
 
 const PIECES = Object.freeze({
   RED: 'r',
