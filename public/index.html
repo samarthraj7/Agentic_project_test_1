@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171612">
+  <title>Checkers — A Classic Duel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">The classic board game</p>
+        <h1>Checkers</h1>
+      </div>
+      <button class="new-game" id="new-game" type="button">
+        <span aria-hidden="true">↻</span> New game
+      </button>
+    </header>
+
+    <section class="game-layout" aria-label="Checkers game">
+      <aside class="player-card player-card--black" id="black-card">
+        <div class="player-identity">
+          <span class="mini-piece mini-piece--black" aria-hidden="true"></span>
+          <div>
+            <span class="player-label">Player two</span>
+            <strong>Black</strong>
+          </div>
+        </div>
+        <span class="piece-count" id="black-count" aria-label="12 black pieces">12</span>
+      </aside>
+
+      <div class="board-column">
+        <div class="status-bar" id="status" role="status" aria-live="polite">
+          <span class="turn-dot turn-dot--red" aria-hidden="true"></span>
+          <span><strong>Red's turn</strong><small>Select a piece to move</small></span>
+        </div>
+
+        <div class="board-frame">
+          <div class="board" id="board" role="grid" aria-label="Checkers board"></div>
+        </div>
+
+        <p class="hint" id="hint">Select one of your pieces, then choose a highlighted square.</p>
+      </div>
+
+      <aside class="player-card player-card--red is-active" id="red-card">
+        <div class="player-identity">
+          <span class="mini-piece mini-piece--red" aria-hidden="true"></span>
+          <div>
+            <span class="player-label">Player one</span>
+            <strong>Red</strong>
+          </div>
+        </div>
+        <span class="piece-count" id="red-count" aria-label="12 red pieces">12</span>
+      </aside>
+    </section>
+  </main>
+
+  <!-- game.js is CommonJS; this tiny bridge makes the same module available in a browser. -->
+  <script>window.module = { exports: {} };</script>
+  <script src="../src/game.js"></script>
+  <script>window.CheckersLogic = window.module.exports; window.module = undefined;</script>
+  <script src="../src/ui.js"></script>
+</body>
+</html>
