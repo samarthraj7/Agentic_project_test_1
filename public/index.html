@@ -28,11 +28,12 @@
             <strong>Black</strong>
           </div>
         </div>
+        <span class="current-turn" aria-hidden="true">Playing</span>
         <span class="piece-count" id="black-count" aria-label="12 black pieces">12</span>
       </aside>
 
       <div class="board-column">
-        <div class="status-bar" id="status" role="status" aria-live="polite">
+        <div class="status-bar" id="status" role="status" aria-live="polite" aria-atomic="true">
           <span class="turn-dot turn-dot--red" aria-hidden="true"></span>
           <span><strong>Red's turn</strong><small>Select a piece to move</small></span>
         </div>
@@ -42,6 +43,20 @@
         </div>
 
         <p class="hint" id="hint">Select one of your pieces, then choose a highlighted square.</p>
+
+        <section class="game-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Match summary</h2>
+          <dl>
+            <div>
+              <dt>Now playing</dt>
+              <dd id="summary-turn">Red</dd>
+            </div>
+            <div>
+              <dt>Pieces remaining</dt>
+              <dd><span id="summary-red">12</span> red · <span id="summary-black">12</span> black</dd>
+            </div>
+          </dl>
+        </section>
       </div>
 
       <aside class="player-card player-card--red is-active" id="red-card">
@@ -52,6 +67,7 @@
             <strong>Red</strong>
           </div>
         </div>
+        <span class="current-turn" aria-hidden="true">Playing</span>
         <span class="piece-count" id="red-count" aria-label="12 red pieces">12</span>
       </aside>
     </section>
@@ -62,5 +78,28 @@
   <script src="../src/game.js"></script>
   <script>window.CheckersLogic = window.module.exports; window.module = undefined;</script>
   <script src="../src/ui.js"></script>
+  <script>
+    (function keepSummaryInSync() {
+      var status = document.getElementById('status');
+      var redCount = document.getElementById('red-count');
+      var blackCount = document.getElementById('black-count');
+      var summaryTurn = document.getElementById('summary-turn');
+      var summaryRed = document.getElementById('summary-red');
+      var summaryBlack = document.getElementById('summary-black');
+
+      function updateSummary() {
+        var statusHeading = status.querySelector('strong');
+        summaryTurn.textContent = statusHeading ? statusHeading.textContent.replace("'s turn", '') : 'Red';
+        summaryRed.textContent = redCount.textContent;
+        summaryBlack.textContent = blackCount.textContent;
+      }
+
+      var observer = new MutationObserver(updateSummary);
+      observer.observe(status, { childList: true, subtree: true });
+      observer.observe(redCount, { childList: true, subtree: true });
+      observer.observe(blackCount, { childList: true, subtree: true });
+      updateSummary();
+    }());
+  </script>
 </body>
 </html>
