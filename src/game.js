@@ -3,6 +3,8 @@
 const BOARD_SIZE = 8;
 const RED = 'red';
 const BLACK = 'black';
+// Display color per player. The 'red' player id stays for compatibility; it now renders green.
+const PLAYER_COLORS = Object.freeze({ [RED]: 'green', [BLACK]: 'black' });
 
 const PIECES = Object.freeze({
   RED: 'r',
@@ -354,6 +356,7 @@ module.exports = {
   BOARD_SIZE,
   RED,
   BLACK,
+  PLAYER_COLORS,
   PIECES,
   CheckersGame,
   Game: CheckersGame,
